@@ -1,0 +1,59 @@
+## Intro
+I2c dump result for cci bus (for sensors) espicially joyeuse device.
+
+### How to enable gpio
+Since camera sensor is with gpio regulators as below:
+```
+* pm6150l_gpios 4
+* pm6150l_gpios 9
+* pm6150l_gpios 12
+* tlmm 42
+* tlmm 43
+* pm6150l_gpios 8
+* tlmm 72
+* pm6150l_gpios 6
+* tlmm 117
+```
+```
+joyeuse:/sys/class/gpio # for var in 576 606 651 526 528 530 531 534
+do
+echo $var > /sys/class/gpio/export
+echo out  > /sys/class/gpio/gpio$var/diretion
+echo 1  >  /sys/class/gpio/gpio$var/value
+done
+```
+So enable them as intended before running i2cdetect
+```
+130|joyeuse:/sys/class/gpio # i2cdetect -r 12 -y
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:          -- -- -- -- -- -- -- -- -- -- -- -- --
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+50: -- 51 -- -- -- -- -- -- -- -- -- -- -- -- -- --
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+70: -- -- -- -- -- -- -- --
+joyeuse:/sys/class/gpio # i2cdetect -r 13 -y
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:          -- -- -- -- -- -- -- -- -- -- -- -- --
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+50: -- 51 -- -- 54 -- -- -- -- -- -- -- -- -- -- --
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+70: -- -- -- -- -- -- -- --
+joyeuse:/sys/class/gpio # i2cdetect -r 14 -y
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:          -- -- -- -- -- -- -- -- -- -- -- -- --
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+50: 50 -- -- -- -- -- -- -- 58 -- -- -- -- -- -- --
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+70: -- -- -- -- -- -- -- --
+joyeuse:/sys/class/gpio #
+```
+Above might missing some addr because gpio <&pm6150l 12 0> is yet to mape as gpio (failed)
