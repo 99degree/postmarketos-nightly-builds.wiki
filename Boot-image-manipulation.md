@@ -1,4 +1,6 @@
 ## Intro
+(Below provided dtb is only for Joyeuse model. Other model need to change msm-id and some other dtb node. Please refer to sm7125-xiaomi-curtanna.dts and sm7125-xiaomi-joyeuse.dts for detail.)
+
 Since the Android boot.img is lived in xiaomi-miatoll-boot.img.gz within xiaomi-miatoll-next.zip, unzip it or directly open by 7-zip.
 
 Click on the xiaomi-miatoll-boot.img.gz and xiaomi-miatoll-boot.img shows, click on it then a boot.img is there. and other dtbs also avaailable or exchange. Since to make it safe, the embeded dtb is upstream joyeuse dtb with minimal functionality. So by help of boot img editor [1] or other tool to extract.
@@ -17,7 +19,7 @@ There might some cases that init script cant regconise the partition that way, a
 ## How to boot pmOS
 First method is by "fastboot boot boot.img" but it is some kind of useless becaause the dtb is limited functionality for safety sake.
 
-Second method is DIY yourself. Available Image.gz and my dedicated dtb (sm7125-idp.dtb) with the initramfs.gz and initramfs-extra.gz so you can do something below under WSL (so other env, do some change accordingly), please noted that there is a patch that skip all bootloader appended tags to cmdline so all androidboot.* are ignored by kernel after boot. So in order to supply those special tags, bootconfig is needed.
+Second method is DIY yourself. Available Image.gz and my dedicated dtb (sm7125-xiaomi-joyeuse-cust.dtb) with the initramfs.gz and initramfs-extra.gz so you can do something below under WSL (so other env, do some change accordingly), please noted that there is a patch that skip all bootloader appended tags to cmdline so all androidboot.* are ignored by kernel after boot. So in order to supply those special tags, bootconfig is needed.
 
 > 
 >  \# adb reboot bootloader
