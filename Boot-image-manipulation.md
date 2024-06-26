@@ -146,5 +146,5 @@ The above mentioned bootconfig file content for LOS recovery:
 > debug_mask=0x36
 `
 
-[1] https://github.com/cfig/Android_boot_image_editor
-[2] https://wiki.postmarketos.org/wiki/SSH#Start_the_SSH_Daemon
+    [1] https://github.com/cfig/Android_boot_image_editor
+    [2] https://wiki.postmarketos.org/wiki/SSH#Start_the_SSH_Daemon
