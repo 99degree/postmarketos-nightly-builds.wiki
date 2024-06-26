@@ -6,10 +6,13 @@ Click on the xiaomi-miatoll-boot.img.gz and xiaomi-miatoll-boot.img shows, click
 ## How to install
 First I assumed an sdcard is used. Put that in PC and use MS disk manager (or Linux parted) to create 2 partitions (either GPT or MBR are ok), aka, boot and root. Then write above mentioned ext4 img into those partition. Supposed in LOS recovery, the location /dev/block/mmcblk2p1 is boot, and  /dev/block/mmcblk2p2 is root, then below to flash into sdcard:
 `
-> \# adb push xiaomi-miatoll-boot.img  /dev/block/mmcblk2p1
+>     # adb push xiaomi-miatoll-boot.img  /dev/block/mmcblk2p1
+>     # adb push xiaomi-miatoll-root.img  /dev/block/mmcblk2p2
 >
-> \# adb push xiaomi-miatoll-root.img  /dev/block/mmcblk2p2
->
+
+There might some cases that init script cant regconise the partition that way, an alternative way to archeive is to partition with gpt and named those two partition as
+>      pmOS_boot
+>      pmOS_root
 
 ## How to boot pmOS
 First method is by "fastboot boot boot.img" but it is some kind of useless becaause the dtb is limited functionality for safety sake.
